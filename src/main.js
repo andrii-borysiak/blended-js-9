@@ -1,4 +1,5 @@
 import refs from './js/refs';
-import { addTask } from './js/tasks';
+import * as tasks from './js/tasks';
 
-refs.form.addEventListener('submit', addTask);
+refs.form.addEventListener('submit', tasks.addTask);
+refs.list.addEventListener('click', tasks.deleteTask);

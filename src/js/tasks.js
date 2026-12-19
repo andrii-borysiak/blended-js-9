@@ -16,3 +16,12 @@ export function addTask(e) {
   renderTask(data);
   e.currentTarget.reset();
 }
+
+// Видалення завдання
+export function deleteTask(e) {
+  if (e.target.nodeName !== 'BUTTON') {
+    return;
+  }
+  const item = e.target.closest('.task-list-item');
+  item.remove();
+}
