@@ -1,5 +1,5 @@
-import { nanoid } from 'nanoid';
 import { renderTask } from './render-tasks';
+import * as storage from './local-storage-api';
 
 // Додавання завдання
 export function addTask(e) {
@@ -8,12 +8,13 @@ export function addTask(e) {
   const data = {
     title: formData.get('taskName').trim(),
     description: formData.get('taskDescription').trim(),
-    id: nanoid(),
+    id: Date.now(),
   };
   if (!data.title || !data.description) {
     return alert('Заповніть будь-ласка всі поля.');
   }
   renderTask(data);
+  storage.saveTask(data);
   e.currentTarget.reset();
 }
 
@@ -23,5 +24,6 @@ export function deleteTask(e) {
     return;
   }
   const item = e.target.closest('.task-list-item');
+  storage.deleteTask(Number(item.dataset.id));
   item.remove();
 }

@@ -13,3 +13,9 @@ function createTaskMarkup({ title, description, id }) {
 export function renderTask(data) {
   refs.list.insertAdjacentHTML('afterbegin', createTaskMarkup(data));
 }
+
+// Створення розмітки елементів з масиву завдань та відображення її на сторінці
+export function renderList(arr) {
+  const sortedArr = arr.toSorted((a, b) => b.id - a.id);
+  refs.list.innerHTML = sortedArr.map(item => createTaskMarkup(item)).join('');
+}
