@@ -15,3 +15,13 @@ export function deleteTask(taskId) {
   const tasks = getTasks().filter(({ id }) => id !== taskId);
   localStorage.setItem('tasks', JSON.stringify(tasks));
 }
+
+// Отримуємо тему з localStorage
+export function getTheme() {
+  return localStorage.getItem('theme');
+}
+
+// Зберігаємо тему в localStorage
+export function saveTheme(theme) {
+  localStorage.setItem('theme', theme);
+}

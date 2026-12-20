@@ -1,5 +1,5 @@
 {
-  "name": "notes_books_v2",
+  "name": "blended-js-9",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -17,7 +17,6 @@
   "license": "ISC",
   "dependencies": {
     "modern-normalize": "^3.0.1",
-    "nanoid": "^6.0.2",
     "vite-plugin-full-reload": "^1.2.0",
     "vite-plugin-html-inject": "^1.1.2"
   }
